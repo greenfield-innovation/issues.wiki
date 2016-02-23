@@ -8,6 +8,28 @@ It is possible to get a more recent compiler on Mac OS X 10.6 by installing the 
 
 In summary: the Xcode versions that support Mac OS X 10.6 do not provide a modern C++ compiler that is able to compile the C++11 source code of the CMaNGOS project.
 
+# Update:
+
+`make fails with`
+
+```
+The directory that should contain system headers does not exist:
+  /Applications/Xcode/SDKs/MacOSX10.6.sdk/usr/include
+```
+It is missing the `.app` on the directory. This path appears in the Makefile multiple times:
+
+```
+$grep Xcode Makefile 
+TOPLEVEL_CONFIGURE_ARGUMENTS=../gcc-4.8.5/configure --prefix=/Users/monte/toolchains/gcc-4.8.5 --enable-languages=c,c++ --with-sysroot=/Applications/Xcode/SDKs/MacOSX10.6.sdk
+BUILD_CONFIGARGS =  --cache-file=../config.cache '--prefix=/Users/monte/toolchains/gcc-4.8.5' '--with-sysroot=/Applications/Xcode/SDKs/MacOSX10.6.sdk' '--enable-languages=c,c++' --program-transform-name='s,y,y,' --disable-option-checking --with-build-subdir="$(BUILD_SUBDIR)"
+HOST_CONFIGARGS =  --cache-file=./config.cache  '--prefix=/Users/monte/toolchains/gcc-4.8.5' '--with-sysroot=/Applications/Xcode/SDKs/MacOSX10.6.sdk' '--enable-languages=c,c++' --program-transform-name='s,y,y,' --disable-option-checking
+TARGET_CONFIGARGS = --cache-file=./config.cache --enable-multilib   '--prefix=/Users/monte/toolchains/gcc-4.8.5' '--with-sysroot=/Applications/Xcode/SDKs/MacOSX10.6.sdk' '--enable-languages=c,c++' --program-transform-name='s,y,y,' --disable-option-checking --with-target-subdir="$(TARGET_SUBDIR)"
+LD = /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld
+```
+
+
+
+
 # Building GCC on Mac OS X
 
 Therefore, we suggest to install a recent versions of GCC (this guide uses GCC 4.8.5). This toolchain can be installed next to an existing Xcode installation, so you can continue to use Xcode as before, while the new GCC can be used to build the CMaNGOS sources.
